@@ -59,6 +59,14 @@ Planned, not built:
 - **Reaching full target content volumes** — completing the larger Phase 2+ target volumes from the
   master spec (25 lessons, 40 workflows, 60 prompts, etc.) beyond the MVP baseline shipped in
   Phase 1.
+- **A chatbot / AI assistant the user can ask questions to.** Not built — the AI Playground's
+  "Live API mode" toggle already exists in the UI for exactly this, disabled by design. Before this
+  can be turned on, three decisions are needed from the business owner: (1) an Anthropic API key,
+  kept server-side only, never in client code or `.env.example`; (2) an explicit monthly/per-call
+  budget cap (see `OPERATING_COST_MODEL.md`); (3) a scope decision — a general-purpose assistant,
+  or one grounded only in this platform's own content (which would additionally need a retrieval
+  layer over `src/content/`, not just a raw model call). Until all three are decided, this stays a
+  disabled toggle, not a half-built feature.
 
 ## Phase 3 — Operational intelligence system wired to a real scheduler
 

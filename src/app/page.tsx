@@ -12,11 +12,13 @@ import {
   GraduationCap,
   Code2,
   ArrowRight,
+  ExternalLink,
 } from "lucide-react";
 import { SearchBox } from "@/components/nav/SearchBox";
 import { Card, LinkCard } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ExploreTabs } from "@/components/content/ExploreTabs";
+import { WHY_AI_HIGHLIGHTS } from "@/content/why-ai-highlights";
 import {
   getWorkflows,
   getTools,
@@ -94,6 +96,32 @@ export default function HomePage() {
               <span className="block text-xs text-ink-500">What's safe to share with AI tools</span>
             </span>
           </LinkCard>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-lg font-semibold text-ink-900">Why this matters</h2>
+        <p className="mb-4 text-sm text-ink-500">
+          Real, sourced examples — not projections. Every claim below links to its original source.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {WHY_AI_HIGHLIGHTS.map((h) => (
+            <a
+              key={h.id}
+              href={h.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="focus-ring block rounded-xl border border-ink-100 bg-white p-4 shadow-card transition hover:border-forest-300"
+            >
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-forest-700">{h.kicker}</p>
+              <p className="text-sm font-semibold text-ink-900">{h.headline}</p>
+              <p className="mt-1.5 text-xs text-ink-600">{h.description}</p>
+              <p className="mt-2.5 flex items-center gap-1 text-xs text-ink-400">
+                <ExternalLink size={11} />
+                {h.sourceLabel} · {h.sourceDate}
+              </p>
+            </a>
+          ))}
         </div>
       </section>
 
