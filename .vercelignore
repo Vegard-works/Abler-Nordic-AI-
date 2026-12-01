@@ -1,0 +1,5 @@
+/docs
+/.claude
+/tests
+/*.md
+!/README.md

@@ -60,10 +60,33 @@ with the right approvals, rather than by default.
 - Pros: lowest setup effort for a Next.js app, built-in preview deployments per PR (pairs well with
   the git-review-as-approval content pipeline), minimal ops burden.
 - Cons: data/hosting resides outside the organization's existing cloud footprint; would need its
-  own security/vendor review, SSO integration path, and cost approval.
+  own security/vendor review, SSO integration path, and cost approval for anything beyond a small
+  pilot.
 - Needs before use: an organization decision to use a third-party PaaS for internal tooling, a
   Vercel account/org setup, environment variables configured in Vercel's dashboard (never
   committed), and a decision on custom domain/SSO fronting if required.
+- **Repo is deploy-ready for this option**: `vercel.json` and `.vercelignore` are already in the
+  repo (framework auto-detected as Next.js; build tracing was manually verified to correctly bundle
+  every `src/content/**/*.md` file into the serverless functions that read them at request time —
+  `/api/search`, `/academy`, `/workflows`, `/prompts`). No further repo changes are needed to deploy.
+
+#### Concrete steps for a small pilot on Vercel
+
+1. Push this repo to GitHub (if not already) under whichever account/org will own the deployment.
+2. In Vercel, "Add New Project" → import the GitHub repo. Framework, build command and install
+   command are auto-detected (and pinned in `vercel.json`) — no configuration needed.
+3. No environment variables are required for this MVP to run (see `.env.example` — everything
+   listed there is for a *future* phase). Leave Vercel's environment variables empty for now.
+4. Deploy. Vercel gives you a `*.vercel.app` URL within a couple of minutes.
+5. **Access control for the pilot**: this release has no application-level login (see
+   `KNOWN_LIMITATIONS.md`). Before sharing the link with anyone, turn on Vercel's own
+   **Deployment Protection** (Project Settings → Deployment Protection → "Vercel Authentication" or
+   "Password Protection", depending on your Vercel plan) — this puts a login/password in front of
+   the whole site at the platform level, with no code changes required. Do not share the raw
+   `*.vercel.app` URL publicly without this on.
+6. Every subsequent push to the connected branch redeploys automatically; every other branch/PR
+   gets its own preview URL, which is a convenient way to review a content change before it reaches
+   the pilot group.
 
 ### Option B — The organization's existing cloud infrastructure (Azure / AWS / GCP)
 - Pros: consistent with existing IT/security posture, easier to integrate with an
