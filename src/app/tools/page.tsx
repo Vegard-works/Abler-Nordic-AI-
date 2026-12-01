@@ -55,7 +55,7 @@ export default function ToolsPage() {
                 <p className="text-sm font-semibold text-ink-900">{c.title}</p>
                 <p className="mt-1 text-xs text-ink-500">{c.summary}</p>
                 <div className="mt-3 overflow-x-auto">
-                  <table className="w-full text-xs">
+                  <table className="w-full min-w-[640px] text-xs">
                     <thead>
                       <tr>
                         <th className="border-b border-ink-100 px-2 py-1.5 text-left font-semibold">Criterion</th>

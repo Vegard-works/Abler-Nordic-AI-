@@ -70,6 +70,33 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-forest-700">New here? Start with these 3 things</p>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <LinkCard href="/academy/ai-fundamentals-what-is-ai" className="flex items-start gap-3 p-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest-700 text-xs font-semibold text-white">1</span>
+            <span>
+              <span className="block text-sm font-semibold text-ink-900">Read a 10-minute lesson</span>
+              <span className="block text-xs text-ink-500">What AI actually is</span>
+            </span>
+          </LinkCard>
+          <LinkCard href="/workflows" className="flex items-start gap-3 p-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest-700 text-xs font-semibold text-white">2</span>
+            <span>
+              <span className="block text-sm font-semibold text-ink-900">Try one workflow</span>
+              <span className="block text-xs text-ink-500">Pick anything relevant to your role</span>
+            </span>
+          </LinkCard>
+          <LinkCard href="/responsible-ai" className="flex items-start gap-3 p-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest-700 text-xs font-semibold text-white">3</span>
+            <span>
+              <span className="block text-sm font-semibold text-ink-900">Read the ground rules</span>
+              <span className="block text-xs text-ink-500">What's safe to share with AI tools</span>
+            </span>
+          </LinkCard>
+        </div>
+      </section>
+
       <section>
         <h2 className="mb-1 text-lg font-semibold text-ink-900">What do you want to achieve today?</h2>
         <p className="mb-4 text-sm text-ink-500">

@@ -57,7 +57,7 @@ body {
   @apply text-forest-700 underline underline-offset-2 hover:text-forest-800;
 }
 .prose-abler table {
-  @apply mb-4 w-full border-collapse text-sm;
+  @apply mb-4 block w-full overflow-x-auto border-collapse text-sm;
 }
 .prose-abler th {
   @apply border-b border-ink-200 bg-ink-50 px-3 py-2 text-left font-semibold;
