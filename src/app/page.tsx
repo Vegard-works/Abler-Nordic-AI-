@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Search as SearchIcon,
   Building2,
   Globe2,
   FileSpreadsheet,
@@ -17,6 +16,7 @@ import {
 import { SearchBox } from "@/components/nav/SearchBox";
 import { Card, LinkCard } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { ExploreTabs } from "@/components/content/ExploreTabs";
 import {
   getWorkflows,
   getTools,
@@ -117,84 +117,78 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <div>
-          <SectionHeader title="Recommended investment workflows" href="/workflows" />
-          <EmptyableList
-            items={workflows}
-            emptyText="Workflows are being published. Check back shortly or visit the Investment Workflow Library."
-            render={(w) => (
-              <LinkCard key={w.slug} href={`/workflows/${w.slug}`}>
-                <p className="text-sm font-semibold text-ink-900">{w.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-ink-500">{w.summary}</p>
-              </LinkCard>
-            )}
-          />
-        </div>
-        <div>
-          <SectionHeader title="Featured AI tools" href="/tools" />
-          <EmptyableList
-            items={tools}
-            emptyText="Tool profiles are being published. Visit the AI Tool Explorer for the current list."
-            render={(t) => (
-              <LinkCard key={t.slug} href={`/tools/${t.slug}`}>
-                <p className="text-sm font-semibold text-ink-900">{t.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-ink-500">{t.summary}</p>
-              </LinkCard>
-            )}
-          />
-        </div>
-      </section>
-
-      <section className="grid gap-6 md:grid-cols-2">
-        <div>
-          <SectionHeader title="Latest verified developments" href="/radar" />
-          <EmptyableList
-            items={radar}
-            emptyText="No AI Radar updates published yet."
-            render={(r) => (
-              <Card key={r.slug}>
-                <div className="mb-1 flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-ink-900">{r.title}</p>
-                  <Badge tone={r.confidence === "verified" ? "forest" : "sand"}>{r.confidence.replace("_", " ")}</Badge>
-                </div>
-                <p className="line-clamp-2 text-xs text-ink-500">{r.summary}</p>
-              </Card>
-            )}
-          />
-        </div>
-        <div>
-          <SectionHeader title="Recently added prompts" href="/prompts" />
-          <EmptyableList
-            items={prompts}
-            emptyText="No prompts published yet."
-            render={(p) => (
-              <LinkCard key={p.slug} href={`/prompts#${p.slug}`}>
-                <p className="text-sm font-semibold text-ink-900">{p.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-ink-500">{p.summary}</p>
-              </LinkCard>
-            )}
-          />
-        </div>
-      </section>
-
       <section>
-        <SectionHeader title="Recently published lessons" href="/academy" />
-        <div className="grid gap-3 sm:grid-cols-3">
-          {lessons.length === 0 ? (
-            <EmptyState text="No lessons published yet." />
-          ) : (
-            lessons.map((l) => (
-              <LinkCard key={l.slug} href={`/academy/${l.slug}`}>
-                <Badge tone="sage" className="mb-2">
-                  {l.track}
-                </Badge>
-                <p className="text-sm font-semibold text-ink-900">{l.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs text-ink-500">{l.summary}</p>
-              </LinkCard>
-            ))
-          )}
-        </div>
+        <h2 className="mb-4 text-base font-semibold text-ink-900">Explore what&apos;s published</h2>
+        <ExploreTabs
+          panels={[
+            {
+              key: "workflows",
+              label: "Workflows",
+              href: "/workflows",
+              emptyText: "Workflows are being published. Check back shortly or visit the Investment Workflow Library.",
+              items: workflows.map((w) => (
+                <LinkCard key={w.slug} href={`/workflows/${w.slug}`}>
+                  <p className="text-sm font-semibold text-ink-900">{w.title}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-ink-500">{w.summary}</p>
+                </LinkCard>
+              )),
+            },
+            {
+              key: "tools",
+              label: "AI Tools",
+              href: "/tools",
+              emptyText: "Tool profiles are being published. Visit the AI Tool Explorer for the current list.",
+              items: tools.map((t) => (
+                <LinkCard key={t.slug} href={`/tools/${t.slug}`}>
+                  <p className="text-sm font-semibold text-ink-900">{t.title}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-ink-500">{t.summary}</p>
+                </LinkCard>
+              )),
+            },
+            {
+              key: "prompts",
+              label: "Prompts",
+              href: "/prompts",
+              emptyText: "No prompts published yet.",
+              items: prompts.map((p) => (
+                <LinkCard key={p.slug} href={`/prompts#${p.slug}`}>
+                  <p className="text-sm font-semibold text-ink-900">{p.title}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-ink-500">{p.summary}</p>
+                </LinkCard>
+              )),
+            },
+            {
+              key: "lessons",
+              label: "Lessons",
+              href: "/academy",
+              emptyText: "No lessons published yet.",
+              items: lessons.map((l) => (
+                <LinkCard key={l.slug} href={`/academy/${l.slug}`}>
+                  <Badge tone="sage" className="mb-2">
+                    {l.track}
+                  </Badge>
+                  <p className="text-sm font-semibold text-ink-900">{l.title}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-ink-500">{l.summary}</p>
+                </LinkCard>
+              )),
+            },
+            {
+              key: "radar",
+              label: "AI Radar",
+              href: "/radar",
+              emptyText: "No AI Radar updates published yet.",
+              items: radar.map((r) => (
+                <Card key={r.slug}>
+                  <div className="mb-1 flex items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-ink-900">{r.title}</p>
+                    <Badge tone={r.confidence === "verified" ? "forest" : "sand"}>{r.confidence.replace("_", " ")}</Badge>
+                  </div>
+                  <p className="line-clamp-2 text-xs text-ink-500">{r.summary}</p>
+                </Card>
+              )),
+            },
+          ]}
+        />
       </section>
 
       <section className="rounded-xl border border-forest-100 bg-forest-50 px-6 py-5">
@@ -207,38 +201,6 @@ export default function HomePage() {
           Open the Responsible AI Center →
         </Link>
       </section>
-    </div>
-  );
-}
-
-function SectionHeader({ title, href }: { title: string; href: string }) {
-  return (
-    <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-base font-semibold text-ink-900">{title}</h2>
-      <Link href={href} className="focus-ring flex items-center gap-1 text-xs font-medium text-forest-700 hover:text-forest-900">
-        View all <ArrowRight size={13} />
-      </Link>
-    </div>
-  );
-}
-
-function EmptyableList<T>({
-  items,
-  render,
-  emptyText,
-}: {
-  items: T[];
-  render: (item: T) => React.ReactNode;
-  emptyText: string;
-}) {
-  if (items.length === 0) return <EmptyState text={emptyText} />;
-  return <div className="space-y-3">{items.map(render)}</div>;
-}
-
-function EmptyState({ text }: { text: string }) {
-  return (
-    <div className="flex items-center gap-2 rounded-xl border border-dashed border-ink-200 px-4 py-6 text-sm text-ink-400">
-      <SearchIcon size={15} /> {text}
     </div>
   );
 }

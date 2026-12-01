@@ -1,6 +1,17 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import {
+  ArrowLeft,
+  Target,
+  Users2,
+  ThumbsUp,
+  AlertTriangle,
+  DollarSign,
+  Lock,
+  ShieldCheck,
+  Lightbulb,
+  type LucideIcon,
+} from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { getTools, getToolBySlug } from "@/content/loader";
 
@@ -38,30 +49,32 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
       <p className="mt-3 text-ink-700">{tool.summary}</p>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        <Field title="Best use cases" items={tool.bestUseCases} />
-        <Field title="Relevant functions" items={tool.relevantFunctions.map((f) => f.replace(/-/g, " "))} />
-        <Field title="Strengths" items={tool.strengths} />
-        <Field title="Limitations" items={tool.limitations} />
+        <Field title="Best use cases" icon={Target} items={tool.bestUseCases} />
+        <Field title="Relevant functions" icon={Users2} items={tool.relevantFunctions.map((f) => f.replace(/-/g, " "))} />
+        <Field title="Strengths" icon={ThumbsUp} items={tool.strengths} tone="forest" />
+        <Field title="Limitations" icon={AlertTriangle} items={tool.limitations} tone="amber" />
       </div>
 
       <div className="mt-6 rounded-xl border border-ink-100 bg-white p-4">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">Pricing</p>
+        <SectionLabel icon={DollarSign} title="Pricing" />
         <p className="text-sm text-ink-700">{tool.pricing.summary}</p>
         {tool.pricing.verifiedDate && <p className="mt-1 text-xs text-ink-400">Verified {tool.pricing.verifiedDate}</p>}
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-ink-100 bg-white p-4">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">Data handling</p>
+          <SectionLabel icon={Lock} title="Data handling" />
           <p className="text-sm text-ink-700">{tool.dataHandling}</p>
         </div>
         <div className="rounded-xl border border-ink-100 bg-white p-4">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-500">Enterprise security</p>
+          <SectionLabel icon={ShieldCheck} title="Enterprise security" />
           <p className="text-sm text-ink-700">{tool.enterpriseSecurity}</p>
         </div>
       </div>
 
-      {tool.practicalExamples.length > 0 && <Field title="Practical examples" items={tool.practicalExamples} className="mt-6" />}
+      {tool.practicalExamples.length > 0 && (
+        <Field title="Practical examples" icon={Lightbulb} items={tool.practicalExamples} className="mt-6" />
+      )}
       {tool.alternatives.length > 0 && (
         <div className="mt-6">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">Alternatives</p>
@@ -82,10 +95,36 @@ export default function ToolPage({ params }: { params: { slug: string } }) {
   );
 }
 
-function Field({ title, items, className }: { title: string; items: string[]; className?: string }) {
+const FIELD_TONE = {
+  neutral: "text-ink-500",
+  forest: "text-forest-700",
+  amber: "text-amber-700",
+} as const;
+
+function SectionLabel({ icon: Icon, title, tone = "neutral" }: { icon: LucideIcon; title: string; tone?: keyof typeof FIELD_TONE }) {
+  return (
+    <p className={`mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${FIELD_TONE[tone]}`}>
+      <Icon size={13} /> {title}
+    </p>
+  );
+}
+
+function Field({
+  title,
+  icon,
+  items,
+  className,
+  tone = "neutral",
+}: {
+  title: string;
+  icon: LucideIcon;
+  items: string[];
+  className?: string;
+  tone?: keyof typeof FIELD_TONE;
+}) {
   return (
     <div className={className}>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">{title}</p>
+      <SectionLabel icon={icon} title={title} tone={tone} />
       <ul className="list-disc space-y-1 pl-5 text-sm text-ink-700">
         {items.map((i) => (
           <li key={i}>{i}</li>

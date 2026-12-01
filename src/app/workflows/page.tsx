@@ -1,6 +1,7 @@
 import { AutoSubmitSelect } from "@/components/ui/AutoSubmitSelect";
 import { Badge } from "@/components/ui/Badge";
 import { LinkCard } from "@/components/ui/Card";
+import { LifecycleDiagram } from "@/components/content/LifecycleDiagram";
 import { getWorkflows } from "@/content/loader";
 
 export const metadata = { title: "Investment Workflow Library" };
@@ -30,7 +31,11 @@ export default function WorkflowsPage({ searchParams }: { searchParams: { stage?
         origination to exit — each with copyable prompts and a human-judgment checkpoint.
       </p>
 
-      <form className="my-5 flex flex-wrap gap-3">
+      <div className="my-5">
+        <LifecycleDiagram activeStage={searchParams.stage} />
+      </div>
+
+      <form className="mb-5 flex flex-wrap gap-3">
         <AutoSubmitSelect name="stage" label="Lifecycle stage" defaultValue={searchParams.stage} options={STAGES} />
         <AutoSubmitSelect name="difficulty" label="Difficulty" defaultValue={searchParams.difficulty} options={DIFFICULTIES} />
       </form>
