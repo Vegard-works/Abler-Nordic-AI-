@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-source-serif: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sand-50 text-ink-900 antialiased;
+}
+
+::selection {
+  @apply bg-forest-200 text-forest-900;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-forest-500 focus-visible:ring-offset-2 focus-visible:ring-offset-sand-50;
+}
+
+.prose-abler {
+  @apply max-w-none text-ink-800;
+}
+.prose-abler h2 {
+  @apply mt-10 mb-3 text-xl font-semibold text-ink-900;
+}
+.prose-abler h3 {
+  @apply mt-7 mb-2 text-lg font-semibold text-ink-900;
+}
+.prose-abler p {
+  @apply mb-4 leading-7;
+}
+.prose-abler ul {
+  @apply mb-4 ml-5 list-disc space-y-1.5;
+}
+.prose-abler ol {
+  @apply mb-4 ml-5 list-decimal space-y-1.5;
+}
+.prose-abler code {
+  @apply rounded bg-ink-100 px-1.5 py-0.5 font-mono text-[0.85em];
+}
+.prose-abler pre {
+  @apply mb-4 overflow-x-auto rounded-lg bg-ink-900 p-4 text-sand-50;
+}
+.prose-abler pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.prose-abler blockquote {
+  @apply border-l-2 border-forest-400 pl-4 italic text-ink-600;
+}
+.prose-abler a {
+  @apply text-forest-700 underline underline-offset-2 hover:text-forest-800;
+}
+.prose-abler table {
+  @apply mb-4 w-full border-collapse text-sm;
+}
+.prose-abler th {
+  @apply border-b border-ink-200 bg-ink-50 px-3 py-2 text-left font-semibold;
+}
+.prose-abler td {
+  @apply border-b border-ink-100 px-3 py-2 align-top;
+}
