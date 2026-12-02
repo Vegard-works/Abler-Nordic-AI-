@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Clock, ArrowLeft } from "lucide-react";
+import { Clock, ArrowLeft, ChevronDown, BookOpen } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Markdown } from "@/components/content/Markdown";
 import { KnowledgeCheck } from "@/components/content/KnowledgeCheck";
+import { LessonHook, ConceptChunks, MistakeCallout } from "@/components/content/LessonScreens";
 import { getLessons, getLessonBySlug } from "@/content/loader";
 
 export function generateStaticParams() {
@@ -39,42 +40,45 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
       <h1 className="font-serif text-3xl font-semibold text-ink-900">{lesson.title}</h1>
       <p className="mt-2 text-ink-600">{lesson.summary}</p>
 
-      {lesson.learningObjectives.length > 0 && (
-        <div className="mt-6 rounded-xl border border-forest-100 bg-forest-50 p-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-forest-700">
-            Learning objectives
-          </p>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-ink-700">
-            {lesson.learningObjectives.map((o) => (
-              <li key={o}>{o}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="mt-8">
-        <Markdown>{lesson.body}</Markdown>
+      <div className="mt-6">
+        <LessonHook hook={lesson.hook} />
+        <ConceptChunks chunks={lesson.conceptChunks} />
+        <MistakeCallout mistakes={lesson.commonMistakes} />
       </div>
 
-      {lesson.commonMistakes.length > 0 && (
-        <div className="mt-6 rounded-xl border border-amber-100 bg-amber-50 p-4">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-800">Common mistakes</p>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-ink-700">
-            {lesson.commonMistakes.map((m) => (
-              <li key={m}>{m}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
       {lesson.knowledgeCheck.length > 0 && (
-        <div className="mt-8">
+        <div className="mb-6">
           <KnowledgeCheck questions={lesson.knowledgeCheck} />
         </div>
       )}
 
+      <details className="group mb-8 rounded-xl border border-ink-100 bg-white open:shadow-card">
+        <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-2 p-4 text-sm font-semibold text-ink-900">
+          <span className="flex items-center gap-2">
+            <BookOpen size={16} className="text-ink-500" />
+            Read the full brief
+          </span>
+          <ChevronDown size={16} className="shrink-0 text-ink-400 transition group-open:rotate-180" />
+        </summary>
+        <div className="border-t border-ink-100 p-5">
+          {lesson.learningObjectives.length > 0 && (
+            <div className="mb-6 rounded-xl border border-forest-100 bg-forest-50 p-4">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-forest-700">
+                Learning objectives
+              </p>
+              <ul className="list-disc space-y-1 pl-5 text-sm text-ink-700">
+                {lesson.learningObjectives.map((o) => (
+                  <li key={o}>{o}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <Markdown>{lesson.body}</Markdown>
+        </div>
+      </details>
+
       {followUps.length > 0 && (
-        <div className="mt-8 border-t border-ink-100 pt-6">
+        <div className="mb-8 border-t border-ink-100 pt-6">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">Continue learning</p>
           <div className="flex flex-wrap gap-2">
             {followUps.map(
@@ -93,7 +97,7 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
         </div>
       )}
 
-      <div className="mt-8 border-t border-ink-100 pt-4 text-xs text-ink-400">
+      <div className="border-t border-ink-100 pt-4 text-xs text-ink-400">
         Last verified {lesson.lastVerified ?? lesson.lastUpdated} · v{lesson.version}
       </div>
     </article>

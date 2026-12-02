@@ -18,6 +18,20 @@ moduleNumber: 3
 lessonNumber: 2
 estimatedMinutes: 15
 prerequisites: ["claude-code-for-investment-professionals"]
+hook: "A great prompt helps once; a documented, reusable workflow built around it helps every month the task recurs."
+conceptChunks:
+  - heading: "Three traits of a good fit"
+    text: "A task is worth automating when it's repetitive (it recurs on a predictable cadence), rule-based (the steps from input to output can be described clearly, without fresh case-by-case judgment each time), and has well-defined inputs and outputs — a consistent input format and a specific, stable deliverable shape."
+    icon: "ClipboardList"
+  - heading: "Four parts of an automation"
+    text: "A simple automation has a trigger or input, a fixed sequence of steps applied the same way every time, a consistent output format, and a human review checkpoint before anything is used in a decision or sent to anyone outside the immediate process that produced it."
+    icon: "Workflow"
+  - heading: "Start simple, prove it first"
+    text: "Begin with the simplest version — a saved, reusable prompt template applied by hand — and test it against several past, real examples before trusting it on a new case. Only add further automation, such as a coding agent handling the file steps, once the simple version has proven reliable."
+    icon: "CheckCircle2"
+  - heading: "Review stays, permanently"
+    text: "The human checkpoint is not training wheels to remove once you trust the workflow — it's a permanent part of the design for anything consequential, because even a well-tested automation will eventually meet an input it wasn't built to handle, and review is exactly what catches that in time."
+    icon: "Users"
 learningObjectives:
   - "Identify whether a given recurring task is a good candidate for automation (repetitive, rule-based, well-defined inputs and outputs)."
   - "Describe the basic anatomy of a simple automation: defined inputs, a fixed set of steps, a defined output, and a human review checkpoint."

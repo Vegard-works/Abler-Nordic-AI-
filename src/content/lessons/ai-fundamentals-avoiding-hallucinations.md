@@ -23,6 +23,20 @@ moduleNumber: 1
 lessonNumber: 3
 estimatedMinutes: 12
 prerequisites: ["ai-fundamentals-writing-good-prompts"]
+hook: "A wrong number stated with total confidence looks identical to a correct one — which is why verification can't be optional."
+conceptChunks:
+  - heading: "Why it happens"
+    text: "A hallucination is fluent, plausible-sounding text that is factually wrong. The model is generating the statistically likely next piece of text, not retrieving a verified fact, and it has no internal signal that tells 'I am certain' apart from 'I am guessing' — both can come out sounding equally confident."
+    icon: "Brain"
+  - heading: "When the risk spikes"
+    text: "Risk rises sharply with no source document attached, with obscure, private or recent facts unlikely to appear in training data, with questions that invite a specific-sounding number or name, and in long conversations where earlier context gets diluted or the model starts extrapolating instead of referring back to what was given."
+    icon: "AlertTriangle"
+  - heading: "Ground it, require citation"
+    text: "Give the model the actual source document instead of asking it to recall from memory, and require it to quote the exact sentence behind any claim. Explicitly tell it that saying 'this isn't in the document' is a good, preferred answer — not a failure to be worked around."
+    icon: "ShieldCheck"
+  - heading: "Spot-check, every time"
+    text: "Before using any number or quote in real work, verify it independently against the primary source — every time, not only when something looks suspicious. Re-verify after any revision or extension too, since new unverified claims can slip in even when the first draft checked out completely fine."
+    icon: "SearchCheck"
 learningObjectives:
   - "Explain, in plain terms, why a language model can state an incorrect fact confidently."
   - "Identify the conditions (no source document, specific numbers, obscure facts, long conversations) where hallucination risk is highest."

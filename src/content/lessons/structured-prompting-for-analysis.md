@@ -23,6 +23,20 @@ moduleNumber: 2
 lessonNumber: 1
 estimatedMinutes: 15
 prerequisites: ["ai-fundamentals-avoiding-hallucinations", "ai-fundamentals-ai-vs-search"]
+hook: "One vague sentence like 'analyze this company' produces a shallow memo — mirroring the deliverable's own structure in the prompt fixes that."
+conceptChunks:
+  - heading: "Mirror the deliverable"
+    text: "Instead of one unstructured request, specify each section the final memo needs, in order, with what each section should cover — financial position, market context, risks, open questions. This forces the model to give real attention and depth to each named part, instead of producing one evenly shallow response."
+    icon: "Layers"
+  - heading: "Use explicit delimiters"
+    text: "Clear section headers, numbered steps, or tags like context, task and output format help the model track which instruction applies to which part of its response — and let a reviewer scan the output against the request section by section, rather than hunting through one blended paragraph."
+    icon: "FileText"
+  - heading: "Separate facts from judgment"
+    text: "Ask first for what the source material actually says — sourced, checkable, quoted — and only then, as an explicitly separate step, for the model's own assessment or recommendation. This keeps verifiable facts from blending with opinion in a way that's hard to unpick once the two get mixed."
+    icon: "ShieldCheck"
+  - heading: "Cite every claim"
+    text: "Require the source sentence quoted for every factual statement, and have the model say so explicitly when the material doesn't address something, rather than filling the gap. A 'financial position' section with no quoted source behind it is a signal to push back before relying on it."
+    icon: "SearchCheck"
 learningObjectives:
   - "Decompose a multi-part analytical task (e.g., financial health, management quality, market risk) into separately labeled sections of a single prompt."
   - "Use explicit section tags or headers to keep the model's output organized and easy to audit section by section."

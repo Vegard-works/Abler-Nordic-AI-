@@ -18,6 +18,20 @@ moduleNumber: 1
 lessonNumber: 4
 estimatedMinutes: 10
 prerequisites: ["ai-fundamentals-what-is-ai"]
+hook: "'Ask Claude' and 'Google it' feel the same but work completely differently — which matters for which questions you trust to which tool."
+conceptChunks:
+  - heading: "Retrieval vs. generation"
+    text: "A search engine indexes existing pages and ranks the ones most relevant to your query — it points you to real, inspectable documents it didn't write. A language model with no browsing generates new text from learned patterns at the moment you ask, with a knowledge cutoff and no guarantee any fact traces back to a checkable source."
+    icon: "Search"
+  - heading: "Browsing blurs the line"
+    text: "Tools that combine chat with web search or 'deep research' retrieve current documents and summarize them with citations — more reliable than ungrounded generation, but still a synthesis step that can miss nuance or misattribute a claim. Citations make an answer checkable; they don't make checking optional."
+    icon: "Globe2"
+  - heading: "Match the tool to the need"
+    text: "Need something current, specific or authoritative — a rate, a price, a regulation? Use search or a cited research tool and open the source yourself. Already have the material and need to reason over or draft from it? A plain assistant grounded in that material is the efficient choice."
+    icon: "Compass"
+  - heading: "The riskiest use"
+    text: "Asking a plain assistant to recall a specific fact from memory, with no document and no browsing, is the highest-hallucination-risk use of the tool — a fluent-sounding answer about current regulation or pricing may simply be invented detail dressed as fact, with no way to check it live."
+    icon: "AlertTriangle"
 learningObjectives:
   - "Explain the structural difference between a search engine (retrieval of existing indexed documents) and a language model (generation of new text)."
   - "Decide, for a given information need, whether a search engine, a plain AI assistant, or an AI tool with browsing/citations is the right fit."

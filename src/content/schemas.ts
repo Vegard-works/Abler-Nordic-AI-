@@ -81,6 +81,18 @@ const BaseContentFields = {
   sources: z.array(SourceRef),
 };
 
+/**
+ * A single screen of the short-format lesson: a short paragraph paired with
+ * one visual. `icon` is a lucide-react icon name (PascalCase, e.g.
+ * "ShieldCheck") rendered by the lesson screen component, with a safe
+ * fallback if a name doesn't resolve to a real icon.
+ */
+const ConceptChunkSchema = z.object({
+  heading: z.string(),
+  text: z.string(),
+  icon: z.string(),
+});
+
 /** AI Academy lesson. */
 export const LessonSchema = z.object({
   ...BaseContentFields,
@@ -89,6 +101,12 @@ export const LessonSchema = z.object({
   lessonNumber: z.number(),
   estimatedMinutes: z.number(),
   prerequisites: z.array(z.string()),
+  // The short-format "5-screen" lesson: a one-sentence hook plus 2-4 concept
+  // chunks, each ~40-80 words paired with one icon/visual. This is the
+  // default view; the long-form `body` below becomes an optional "Read the
+  // full brief" deep-dive rather than being deleted.
+  hook: z.string(),
+  conceptChunks: z.array(ConceptChunkSchema).min(2).max(4),
   learningObjectives: z.array(z.string()),
   commonMistakes: z.array(z.string()),
   knowledgeCheck: z.array(
@@ -103,6 +121,7 @@ export const LessonSchema = z.object({
   body: z.string(),
 });
 export type Lesson = z.infer<typeof LessonSchema>;
+export type ConceptChunk = z.infer<typeof ConceptChunkSchema>;
 
 export const LearningPathSchema = z.object({
   ...BaseContentFields,

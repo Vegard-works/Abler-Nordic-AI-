@@ -18,6 +18,20 @@ moduleNumber: 2
 lessonNumber: 4
 estimatedMinutes: 12
 prerequisites: ["working-with-annual-reports"]
+hook: "Confirmation bias doesn't get fixed by being aware of it — a structured habit of arguing against yourself does."
+conceptChunks:
+  - heading: "Ask for the strongest case"
+    text: "A generic 'what are the risks?' produces a soft, forgettable list. A genuine red-team prompt gives the model your actual thesis and its named assumptions, then explicitly asks it to construct the strongest possible case for why the investment fails — not to mention a token counterpoint in passing."
+    icon: "Swords"
+  - heading: "Attack each assumption"
+    text: "Ask the model to attack each of your stated reasons individually, identifying its weakest link, and to surface any assumption your thesis relies on that you never stated explicitly — these hidden, unnamed assumptions are often exactly where the real risk is actually hiding, unexamined."
+    icon: "Target"
+  - heading: "Make doubt checkable"
+    text: "For every weakness it raises, ask what specific, realistically obtainable evidence would most change the assessment. This turns vague unease into a concrete diligence question you can actually go verify, rather than a feeling you can't act on before the deal reaches committee."
+    icon: "SearchCheck"
+  - heading: "A sharp colleague, not a verdict"
+    text: "The model has no stake in the deal and no accumulated conviction, which makes it a useful, on-demand devil's advocate — but its counter-case can itself overstate or miss context. Treat it as one structured input worth weighing, done early enough to still change the diligence plan."
+    icon: "Users"
 learningObjectives:
   - "Explain why confirmation bias is a predictable risk in investment thesis-building, and why a general-purpose AI assistant can act as a low-cost, consistent counter-check."
   - "Write a structured red-team prompt that asks the model to argue the strongest case against your own thesis, not a token counterpoint."

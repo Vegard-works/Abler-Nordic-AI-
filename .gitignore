@@ -11,3 +11,4 @@ coverage/
 *.tsbuildinfo
 research_notes/
 reports/
+scripts/demo-video/output/

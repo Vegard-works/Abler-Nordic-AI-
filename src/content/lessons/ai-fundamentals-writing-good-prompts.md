@@ -23,6 +23,20 @@ moduleNumber: 1
 lessonNumber: 2
 estimatedMinutes: 12
 prerequisites: ["ai-fundamentals-what-is-ai"]
+hook: "A one-line request like 'summarize this' gets a generic answer back — the fix is structure, not a better tool."
+conceptChunks:
+  - heading: "Four-part structure"
+    text: "A reliable prompt has four parts: context (who you are and what the output is for), task (the specific action, stated precisely, not vaguely), format (how it should be structured — a table, a list, a memo, a word count), and constraints (what to base it on, what to flag, what to avoid). Most disappointing answers are missing one of these four, not a sign the model can't do the task."
+    icon: "Layers"
+  - heading: "Show it an example"
+    text: "Give the model a short example of the exact output you want — a one-shot example. Models match a concrete pattern far more reliably than they follow an abstract description of a format, so showing the shape of the answer often does more work than describing it in words alone."
+    icon: "FileText"
+  - heading: "Iterate, don't restart"
+    text: "Treat the first response as a draft of an ongoing conversation, not a final verdict. If it's close but not right, say exactly what to change — 'shorten the market section, add a risk column' — rather than rewriting the whole prompt from scratch each time it falls short."
+    icon: "ArrowRight"
+  - heading: "Vague in, vague out"
+    text: "'Review this term sheet' with no further detail forces the model to guess your audience, your depth and your focus, producing a shallow, generic response. Naming the task, the reader and the format turns the same request into something you can act on immediately, instead of reworking it yourself."
+    icon: "AlertTriangle"
 learningObjectives:
   - "Apply a four-part structure (context, task, format, constraints) to turn a vague request into a specific one."
   - "Explain why giving the model an example of the output you want improves consistency."

@@ -23,6 +23,20 @@ moduleNumber: 1
 lessonNumber: 1
 estimatedMinutes: 10
 prerequisites: []
+hook: "A large language model doesn't know facts the way a database does — it generates plausible text, which is why verification matters."
+conceptChunks:
+  - heading: "It's a prediction engine"
+    text: "An LLM generates text by predicting the next word based on patterns learned during training. It is not retrieving a stored, verified answer — which is why confident-sounding output can still be wrong."
+    icon: "Brain"
+  - heading: "Great at transformation"
+    text: "Give it information directly (a pasted document, data you provide) and ask it to summarize, restructure or draft from that — this plays to its core strength and is highly reliable."
+    icon: "FileText"
+  - heading: "Weak at unaided recall"
+    text: "Ask it to recall a specific fact with no source attached, and treat any answer as an unverified claim to check — not a guaranteed truth."
+    icon: "AlertTriangle"
+  - heading: "No memory of your org"
+    text: "The model has no persistent memory of Abler Nordic's portfolio, deal terms or colleagues unless you give it that context directly in the conversation, or it has been connected to an approved internal system. Treat every conversation as starting from a blank slate unless you've supplied the relevant background yourself."
+    icon: "Lock"
 learningObjectives:
   - "Explain in plain language what a large language model (LLM) does when you send it a message."
   - "Distinguish what current AI assistants are reliably good at from what they are not."

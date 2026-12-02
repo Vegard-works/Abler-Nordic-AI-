@@ -23,6 +23,20 @@ moduleNumber: 3
 lessonNumber: 1
 estimatedMinutes: 15
 prerequisites: ["challenging-your-own-thesis"]
+hook: "A coding agent isn't just for engineers — it's well suited to the repetitive, file-based work that fills much of an investment team's week."
+conceptChunks:
+  - heading: "It acts on real files"
+    text: "Unlike a plain chat assistant, a coding agent reads and writes actual files and runs commands, observing the results and adjusting its approach — an iterative loop rather than one text reply. You describe the task in plain language; it proposes concrete steps and reports back exactly what it did."
+    icon: "Code2"
+  - heading: "A good fit: repetitive, rule-based"
+    text: "Merging several spreadsheet exports, standardizing column names, computing a calculation across a batch of inputs, or generating a chart from data you provide are strong use cases. Anything requiring judgment it cannot verify — a recommendation, a qualitative call — stays a task for a plain assistant, or for you."
+    icon: "Workflow"
+  - heading: "Review before, check after"
+    text: "Let the agent propose its plan before it executes, and review that plan rather than only the final result. Once it runs, independently check a sample of the computed output against the originals — the same spot-check habit used against hallucination risk, applied to calculations instead of prose."
+    icon: "ShieldCheck"
+  - heading: "Data rules still apply"
+    text: "Only use a coding agent, in an environment approved for the task, with data at the classification level that environment is cleared for. Confidential deal or portfolio data belongs only where it has been explicitly approved to go — the agent being capable doesn't change that rule at all."
+    icon: "Lock"
 learningObjectives:
   - "Explain what a coding agent does (reads and writes files, runs commands, iterates on its own output) and why this is useful beyond writing software."
   - "Describe at least two non-engineering investment tasks a coding agent is well suited to (e.g., merging and cleaning data exports, building a repeatable calculation)."

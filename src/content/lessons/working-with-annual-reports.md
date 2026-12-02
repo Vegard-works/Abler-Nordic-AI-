@@ -23,6 +23,20 @@ moduleNumber: 2
 lessonNumber: 3
 estimatedMinutes: 15
 prerequisites: ["deep-research-fundamentals"]
+hook: "A buried disclosure or a figure pulled from the wrong section of a 200-page filing can quietly end up in a committee memo."
+conceptChunks:
+  - heading: "Work section by section"
+    text: "Long filings reward a standard, targeted pass rather than one open-ended question. Ask separately about risk factors, segment results, related-party transactions, going-concern language and subsequent events — one broad request tends to miss disclosures buried in footnotes or dense risk-factor language that a single pass glosses over."
+    icon: "FileSearch"
+  - heading: "Cite every figure"
+    text: "Require the model to quote the exact sentence or identify the exact section behind any fact it reports as true. If the filing doesn't address something, it should say so explicitly, rather than inferring a plausible answer from its general knowledge of similar companies."
+    icon: "ShieldCheck"
+  - heading: "Statements over narrative"
+    text: "Management's discussion and analysis (MD&A) is framing, not the authoritative source — it can present numbers selectively or favorably. Any figure you intend to rely on should be traced to the actual financial statements and footnotes themselves, not just to the narrative section that discusses it."
+    icon: "Calculator"
+  - heading: "Compare year over year"
+    text: "Ask explicitly what changed versus the prior year's filing — in risk-factor wording, segment results and accounting estimates — since what changed is often more informative than the figures themselves, and a shift in language can flag a risk the raw numbers alone never show."
+    icon: "LineChart"
 learningObjectives:
   - "Apply a standard set of section-by-section extraction questions to a long annual report or filing."
   - "Use citation-required prompting to extract disclosures from a long filing without introducing fabricated figures."

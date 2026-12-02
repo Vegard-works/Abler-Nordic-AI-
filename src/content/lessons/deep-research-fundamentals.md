@@ -18,6 +18,20 @@ moduleNumber: 2
 lessonNumber: 2
 estimatedMinutes: 15
 prerequisites: ["structured-prompting-for-analysis"]
+hook: "A deep-research tool can compress hours of manual searching into a cited report — but a cited report still isn't a verified one."
+conceptChunks:
+  - heading: "An agentic process"
+    text: "A deep-research tool plans an approach, issues multiple search queries, reads multiple sources, often revises course based on what it finds, and compiles a synthesized, typically cited report. This is structurally different from a single-turn chat answer, because each claim is at least nominally traceable to a specific document."
+    icon: "Search"
+  - heading: "Citations aren't proof"
+    text: "Source quality still varies — a forum post or an outdated article can sit beside a primary regulator source with the same confident formatting. Summarizing a document is also not a guarantee the summary accurately reflects it, so spot-checking the actual cited passages stays necessary for anything you intend to rely on."
+    icon: "AlertTriangle"
+  - heading: "Scope the brief tightly"
+    text: "State the precise question, explicit boundaries (time window, geography, what's out of scope), the source quality you expect, and a deliverable format that keeps every claim traceable to a link. An open-ended brief like 'research the market' produces a broad but shallow, harder-to-verify report."
+    icon: "Target"
+  - heading: "No reach into internal data"
+    text: "A research tool only reaches what's publicly available, or whatever bounded source set you've explicitly given it — it has no access to confidential deal or portfolio information unless properly connected to it. It is not a substitute for an internal due diligence data room."
+    icon: "Lock"
 learningObjectives:
   - "Explain how a deep-research-capable AI tool differs from a plain chat assistant and from a single web search."
   - "Write a scoped research brief (question, boundaries, source quality, deliverable format) rather than an open-ended research request."
