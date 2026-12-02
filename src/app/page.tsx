@@ -18,6 +18,7 @@ import { SearchBox } from "@/components/nav/SearchBox";
 import { Card, LinkCard } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ExploreTabs } from "@/components/content/ExploreTabs";
+import { DemoVideo } from "@/components/content/DemoVideo";
 import { WHY_AI_HIGHLIGHTS } from "@/content/why-ai-highlights";
 import {
   getWorkflows,
@@ -71,6 +72,8 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      <DemoVideo />
 
       <section className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-forest-700">New here? Start with these 3 things</p>
